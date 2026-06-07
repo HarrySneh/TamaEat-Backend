@@ -1,5 +1,7 @@
 import { Router } from "express";
+import { upload } from "../config/multer";
 import {
+  uploadAvatar,
   getAddresses,
   addAddress,
   updateAddress,
@@ -13,18 +15,18 @@ import { protect } from "../middleware/auth";
 
 const router = Router();
 
-router.use(protect);
+router.post("/upload-avatar", protect, upload.single("avatar"), uploadAvatar);
 
 // Addresses
-router.get("/addresses", getAddresses);
-router.post("/addresses", addAddress);
-router.put("/addresses/:id", updateAddress);
-router.delete("/addresses/:id", deleteAddress);
+router.get("/addresses", protect, getAddresses);
+router.post("/addresses", protect, addAddress);
+router.put("/addresses/:id", protect, updateAddress);
+router.delete("/addresses/:id", protect, deleteAddress);
 
 // Payment Methods
-router.get("/payment-methods", getPaymentMethods);
-router.post("/payment-methods", addPaymentMethod);
-router.put("/payment-methods/:id", updatePaymentMethod);
-router.delete("/payment-methods/:id", deletePaymentMethod);
+router.get("/payment-methods", protect, getPaymentMethods);
+router.post("/payment-methods", protect, addPaymentMethod);
+router.put("/payment-methods/:id", protect, updatePaymentMethod);
+router.delete("/payment-methods/:id", protect, deletePaymentMethod);
 
 export default router;

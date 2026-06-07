@@ -36,7 +36,7 @@ export const getDriverProfile = async (
   try {
     const driver = await Driver.findOne({ userId: req.userId }).populate(
       "userId",
-      "name email phone",
+      "name email phone avatar",
     );
     if (!driver) {
       res.status(404).json({ message: "Driver not found" });
@@ -105,7 +105,7 @@ export const updateOrderStatus = async (
     }
     const order = await Order.findById(req.params.orderId);
     if (!order || order.driverId?.toString() !== driver._id.toString()) {
-      res.status(403).json({ message: "Not assigned" });
+      res.status(403).json({ message: "Not assigned to this order" });
       return;
     }
     if (status === "picked_up") {
@@ -145,6 +145,25 @@ export const updateLocation = async (
       return;
     }
     res.json({ message: "Location updated", location: driver.currentLocation });
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ message: "Server error" });
+  }
+};
+
+export const toggleAvailability = async (
+  req: AuthRequest,
+  res: Response,
+): Promise<void> => {
+  try {
+    const driver = await Driver.findOne({ userId: req.userId });
+    if (!driver) {
+      res.status(404).json({ message: "Driver not found" });
+      return;
+    }
+    driver.isAvailable = !driver.isAvailable;
+    await driver.save();
+    res.json({ isAvailable: driver.isAvailable });
   } catch (error) {
     console.error(error);
     res.status(500).json({ message: "Server error" });

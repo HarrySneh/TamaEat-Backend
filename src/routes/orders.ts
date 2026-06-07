@@ -4,8 +4,6 @@ import {
   getUserOrders,
   getOrderById,
   updateOrderStatus,
-  markOrderReady,
-  cancelOrder,
 } from "../controllers/orderController";
 import { protect, authorize } from "../middleware/auth";
 
@@ -20,7 +18,5 @@ router.put(
   authorize("owner", "admin"),
   updateOrderStatus,
 );
-router.put("/:id/ready", protect, authorize("owner"), markOrderReady);
-router.put("/:id/cancel", protect, cancelOrder);
 
 export default router;

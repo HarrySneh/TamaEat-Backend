@@ -16,7 +16,6 @@ export const initPayment = async (
       res.status(404).json({ message: "Order not found" });
       return;
     }
-    // Populated customerId now contains email field
     const customer = order.customerId as any;
     const reference = `TAMAEAT-${order._id}-${Date.now()}`;
     const result = await initializePayment(

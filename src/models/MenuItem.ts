@@ -10,6 +10,7 @@ export interface IMenuItem extends Document {
   isAvailable: boolean;
   isPopular: boolean;
   preparationTime: number;
+  approved: boolean;
 }
 
 const MenuItemSchema = new Schema<IMenuItem>(
@@ -27,6 +28,7 @@ const MenuItemSchema = new Schema<IMenuItem>(
     isAvailable: { type: Boolean, default: true },
     isPopular: { type: Boolean, default: false },
     preparationTime: { type: Number, default: 15 },
+    approved: { type: Boolean, default: false },
   },
   { timestamps: true },
 );

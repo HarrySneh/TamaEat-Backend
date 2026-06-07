@@ -49,7 +49,6 @@ export const createOrder = async (
     });
     res.status(201).json(order);
   } catch (error) {
-    console.error(error);
     res.status(500).json({ message: "Server error" });
   }
 };
@@ -64,7 +63,6 @@ export const getUserOrders = async (
       .sort("-createdAt");
     res.json(orders);
   } catch (error) {
-    console.error(error);
     res.status(500).json({ message: "Server error" });
   }
 };
@@ -84,7 +82,6 @@ export const getOrderById = async (
     }
     res.json(order);
   } catch (error) {
-    console.error(error);
     res.status(500).json({ message: "Server error" });
   }
 };
@@ -106,62 +103,6 @@ export const updateOrderStatus = async (
     }
     res.json(order);
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Server error" });
-  }
-};
-
-export const markOrderReady = async (
-  req: AuthRequest,
-  res: Response,
-): Promise<void> => {
-  try {
-    const order = await Order.findById(req.params.id);
-    if (!order) {
-      res.status(404).json({ message: "Order not found" });
-      return;
-    }
-    const restaurant = await Restaurant.findById(order.restaurantId);
-    if (restaurant?.ownerId.toString() !== req.userId) {
-      res.status(403).json({ message: "Not your restaurant" });
-      return;
-    }
-    if (order.status === "preparing") {
-      order.status = "ready_for_pickup";
-      await order.save();
-      res.json(order);
-    } else {
-      res.status(400).json({ message: "Order cannot be marked ready" });
-    }
-  } catch (error) {
-    console.error(error);
-    res.status(500).json({ message: "Server error" });
-  }
-};
-
-export const cancelOrder = async (
-  req: AuthRequest,
-  res: Response,
-): Promise<void> => {
-  try {
-    const order = await Order.findById(req.params.id);
-    if (!order) {
-      res.status(404).json({ message: "Order not found" });
-      return;
-    }
-    if (order.customerId.toString() !== req.userId) {
-      res.status(403).json({ message: "Not your order" });
-      return;
-    }
-    if (order.status !== "pending" && order.status !== "confirmed") {
-      res.status(400).json({ message: "Order cannot be cancelled" });
-      return;
-    }
-    order.status = "cancelled";
-    await order.save();
-    res.json(order);
-  } catch (error) {
-    console.error(error);
     res.status(500).json({ message: "Server error" });
   }
 };

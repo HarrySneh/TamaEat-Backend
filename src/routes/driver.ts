@@ -6,6 +6,7 @@ import {
   acceptOrder,
   updateOrderStatus,
   updateLocation,
+  toggleAvailability,
   getDriverOrders,
 } from "../controllers/driverController";
 import { protect, authorize } from "../middleware/auth";
@@ -33,6 +34,12 @@ router.put(
   updateOrderStatus,
 );
 router.put("/location", protect, authorize("driver"), updateLocation);
+router.put(
+  "/toggle-availability",
+  protect,
+  authorize("driver"),
+  toggleAvailability,
+);
 router.get("/my-orders", protect, authorize("driver"), getDriverOrders);
 
 export default router;

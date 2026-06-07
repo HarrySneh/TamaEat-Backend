@@ -1,8 +1,8 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema, Document } from "mongoose";
 
 export interface IDriver extends Document {
   userId: mongoose.Types.ObjectId;
-  vehicleType: 'car' | 'motorcycle' | 'bicycle';
+  vehicleType: string;
   vehicleNumber: string;
   licenseNumber: string;
   isAvailable: boolean;
@@ -16,8 +16,17 @@ export interface IDriver extends Document {
 
 const DriverSchema = new Schema<IDriver>(
   {
-    userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
-    vehicleType: { type: String, enum: ['car', 'motorcycle', 'bicycle'], required: true },
+    userId: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+      unique: true,
+    },
+    vehicleType: {
+      type: String,
+      enum: ["car", "motorcycle", "bicycle"],
+      required: true,
+    },
     vehicleNumber: { type: String, required: true },
     licenseNumber: { type: String, required: true },
     isAvailable: { type: Boolean, default: true },
@@ -28,7 +37,7 @@ const DriverSchema = new Schema<IDriver>(
     rating: { type: Number, default: 5 },
     totalRatings: { type: Number, default: 0 },
   },
-  { timestamps: true }
+  { timestamps: true },
 );
 
-export default mongoose.model<IDriver>('Driver', DriverSchema);
+export default mongoose.model<IDriver>("Driver", DriverSchema);
